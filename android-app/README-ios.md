@@ -10,7 +10,7 @@ GitHub builds it on a Mac in the cloud, so no Mac is needed.
 | `cordova-plugin-purchase` 13.18.0 | App Store in-app purchases (StoreKit) | `window.CdvPurchase` (after `deviceready`) |
 
 The game picks the platform with `Capacitor.getPlatform()`: ad unit ids and the store
-(`APPLE_APPSTORE` or `GOOGLE_PLAY`) follow from it. iPhone product ids carry an `nr_` prefix (see below). Firebase Analytics is left out of the iPhone build (`ios.includePlugins` in `capacitor.config.json`) until it has a `GoogleService-Info.plist`.
+(`APPLE_APPSTORE` or `GOOGLE_PLAY`) follow from it. iPhone product ids carry an `nr_` prefix (see below). Firebase Analytics runs on iPhone too: `ios/App/App/GoogleService-Info.plist` is in the Xcode project and the Podfile adds the plugin's `Analytics` pod (its default pod has no Firebase SDK).
 
 Bundle id: `com.halfgridgames.nestrows` - iPhone only (no iPad), portrait, iOS 15 or later.
 
